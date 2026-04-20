@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hadi-postgres
+    environment:
+      POSTGRES_DB: hadi_tracker
+      POSTGRES_USER: hadi
+      POSTGRES_PASSWORD: hadi
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hadi -d hadi_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - hadi-postgres-data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hadi-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      JDBC_DATABASE_URL: jdbc:postgresql://db:5432/hadi_tracker
+      JDBC_DATABASE_USERNAME: hadi
+      JDBC_DATABASE_PASSWORD: hadi
+    ports:
+      - "8080:8080"
+
+volumes:
+  hadi-postgres-data:

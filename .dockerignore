@@ -1,0 +1,10 @@
+.git
+.codex
+.cursor
+.gradle
+.gradle-user-home
+build
+target
+out
+*.iml
+.idea

@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: hadi-tracker
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:postgresql://localhost:5432/hadi_tracker}
+    username: ${JDBC_DATABASE_USERNAME:hadi}
+    password: ${JDBC_DATABASE_PASSWORD:hadi}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+  flyway:
+    enabled: true
+  jackson:
+    time-zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  error:
+    include-message: never
+
+hadi:
+  storage:
+    type: ${HADI_STORAGE_TYPE:postgres}
